@@ -25,3 +25,13 @@ The [layer argument](../science/layers.md) combines a single-count bound on a ve
 [Grassl, Beth and Pellizzari](https://arxiv.org/abs/quant-ph/9610042) describe four-carrier erasure correction. The four-qubit stabilizer in the [finite example](../science/consequences.md) is a standard distance-two code. Its purpose here is to distinguish a finite Bell probability from a hard step.
 
 [Watrous](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) supplies channel dilations, effects and fidelity conventions for the [worked bridge](../learning/BRIDGE.md). The new coding argument starts with the comparison of vector averages. The result is confined to the quantum tasks in the [model](../science/model.md).
+
+## When the message grows near half survival
+
+The [simultaneous comparison](../science/window.md) uses the finite Bell overlap above with a different choice of mask averages. It bounds the constant Walsh component of a family of test vectors. [Quantum Erasure Crossover](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/f5840157606d9182209288c808f989fbf5c64502/science/window.md) derives the benchmark and the reflected Gaussian comparison. Its [interval calculation](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/f5840157606d9182209288c808f989fbf5c64502/verification/window.py) certifies the strict numerical bound. The exact unrestricted optimum remains open.
+
+The [restricted converse](../science/restricted.md) uses three established tools.
+
+- [Huang, Klurman and Pohoata](https://arxiv.org/abs/1812.05989) give a proof of Kleitman's diameter theorem. We use its even-diameter cardinality bound, then rearrange individual mask masses under biased sampling.
+- [Beverland, Campbell, Howard and Kliuchnikov](https://arxiv.org/abs/1904.01124) develop stabilizer nullity. Here the dimension of a stabilizer subspace controls a comparison state before any carrier is lost.
+- [Nussbaum and Szkoła](https://arxiv.org/abs/quant-ph/0607216) associate classical spectral laws with two quantum states. Here the comparison operator is unnormalized. The Bell-test estimate follows directly by splitting the spectral sum and applying Cauchy–Schwarz.

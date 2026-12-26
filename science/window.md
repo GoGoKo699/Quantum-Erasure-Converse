@@ -12,7 +12,7 @@ Let $`k=2r`$, $`n=k^2`$ and $`M=2^k`$. Use one half of a normalized Bell state o
 p=\frac12+\frac1{4k}.
 ```
 
-Here $`p`$ denotes **survival**. The erasure probability in the [fixed-parameter model](model.md) is $`1-p`$. We index scores by the **surviving** set $`S`$. Only the decoder sees the flags. It returns a rank-$`M`$ register by a channel on each branch. There is no feedback, prior shared entanglement, extra channel or postselection. All transmitted labels consume carriers.
+Here $`p`$ denotes **survival**. The erasure probability in the [fixed-parameter model](model.md) is $`1-p`$. We index scores by the **surviving** set $`S`$. Only the decoder sees the flags. It returns an $`M`$-dimensional register by a channel on each branch. There is no feedback, prior shared entanglement, extra channel or postselection. All transmitted labels consume carriers.
 
 Let $`f_S`$ be the Bell projection probability on this branch and $`F=\mathbb E f_S`$ its unconditional average. Write $`F_k^\star`$ for the supremum over codes, and $`\Phi`$ for the standard normal distribution function. We obtain
 
@@ -50,9 +50,9 @@ V_S V_T^\dagger=\frac1M\sum_{j=1}^{c_0}
 (I_{A'}\otimes W_j^\dagger)(U_j\otimes I_{B'}).
 ```
 
-Each product has norm at most one. This bounds the cross block by $`c_0/M=\delta`$, and multiplying by the outer contractions bounds $`\|P_SP_T\|`$. For the second inequality stack $`V_S,V_T`$ vertically into $`V`$. The diagonal blocks of $`VV^\dagger`$ have norm at most one and the off-diagonal blocks have norm at most $`\delta`$. Thus $`\|V\psi\|^2\le 1+\delta`$. These are alternative decoders. The proof never operates both on the shared system.
+Each product has norm at most one. This bounds the cross block by $`c_0/M=\delta`$, and multiplying by the outer contractions bounds $`\|P_{S}P_{T}\|`$. For the second inequality stack $`V_S,V_T`$ vertically into $`V`$. The diagonal blocks of $`VV^\dagger`$ have norm at most one and the off-diagonal blocks have norm at most $`\delta`$. Thus $`\|V\psi\|^2\le 1+\delta`$. These are alternative decoders. The proof never operates both on the shared system.
 
-The scalar sum bound will pair reflected counts. The inner-product bound constrains an entire collection of vectors with the same component along $`\psi`$ prescribed by their scores.
+The scalar sum bound will pair reflected counts. The inner-product bound constrains an entire collection of vectors whose components along $`\psi`$ are prescribed by their scores.
 
 ## A comparison on a binary cube
 
