@@ -2,7 +2,7 @@
 
 [Learning guide](README.md) · [Worked examples and textbook bridge](BRIDGE.md) · [Theorem](../science/model.md)
 
-The first **10 milestones** build the experiment and its statistical benchmark. The remaining **20** explain the main difficulty. A decoder can work on some patterns and fail on others, even at the same loss count. Bounding what it can gain across counts takes both an operator argument and a probability argument. Each entry names the ideas it builds on and points to the relevant calculation.
+The first **10 milestones** build the experiment and its statistical benchmark. The remaining **20** compare the same code across many loss patterns. At fixed loss, the comparison between two counts is strong enough to locate a quantile. As survival approaches one half, we need to compare an entire family of Bell tests and identify which encoders admit a sharper conclusion. Each entry names the ideas it builds on and points to the relevant calculation.
 
 ## Background and preliminaries
 
@@ -128,66 +128,67 @@ Use M19 to choose α strictly between that slope and one. Split an interval of l
 
 [Three rows by hand](BRIDGE.md#three-high-counts-and-two-low-counts) · [Pairing weights](../science/threshold.md)
 
-### M21 · Why do the overlap errors stay bounded in sum?
+### M21 · Does the weighted sum retain a strict advantage?
 
-Combine M12 and M20. At displacement j above H, the opposing displacement is less than αj. The sum of counts therefore exceeds 2h by at least (1−α)j−2, allowing for rounding. A geometric series controls the errors even as the number of pairs grows.
+Combine M07, M12 and M19–M20. The paired counts sum to at least 2h + (1−α)j − 2, so the overlap errors form a summable geometric tail. Over the central window of order log² n, the paired probability ratios approach one uniformly. Wilde’s estimate and a binomial tail bound control the remaining high counts. This leaves X ≤ λY + O(1/√n) for a fixed λ below one.
 
-[Error summation](../science/threshold.md)
+[Pair weights and distant counts](../science/threshold.md) · [External hypotheses](../references/RELATED_WORK.md)
 
-### M22 · Does the binomial weighting spoil the gain?
+### M22 · Why does one count set the precision?
 
-Use M07 and M19–M21. Neighboring probability ratios compound to 1+o(1) over the central window of order log² n. Multiplying the slope by the maximum column weight and these ratios still leaves a bound λ below one for large n.
+Use M07–M10 and M21. A constant shift below the normal quantile absorbs the approximation error and excludes every rank above the trial size. In the other direction, the Haar coding bound has a geometric error below the cutoff. Averaging over masks before fixing the code gives a matching bounded remainder in log dimension.
 
-[Weighted inequality](../science/threshold.md) · [Numerical checks](../verification/README.md)
+[Quantile inversion](../science/threshold.md#quantile-inversion) · [Coding bound](../references/RELATED_WORK.md)
 
-### M23 · What happens beyond the paired counts?
+### M23 · Which guarantees follow from this precision?
 
-Use M08 and M10 to translate the rank condition into a gap above the fixed-count threshold. Wilde's fixed-count estimate controls sufficiently distant counts up to a chosen fraction between p and 1/2. Beyond that fraction, the binomial probability itself is exponentially small.
+Use M21–M22 to bound Y and then X separately for feasible codes within bounded distance of the Gaussian size. Individual patterns can still surprise us, as in M05. The identity rotation also gives the upper bound for codes required to work in every frame. Attainment uses a separate singlet construction, allowing unused carriers and counting rejections in the heralded version.
 
-[Tail argument](../science/threshold.md) · [External hypotheses](../references/RELATED_WORK.md)
+[Weighted stability](../science/threshold.md#stability) · [Finite examples and reference frames](../science/consequences.md)
 
-### M24 · Can gains cancel losses?
+### M24 · What changes near half survival?
 
-Combine M09 and M21–M23. The result X ≤ λY + O(1/√n) leaves at least a fraction 1−λ of the deficit in the upper bound on the total score. This is stronger than controlling X−Y alone.
+Revisit M08 and M19 with k = 2r logical qubits, n = k² physical qubits and survival 1/2 + 1/(4k). The fixed-loss slope approaches one. Count survivors s instead of losses. The threshold s = (n+k)/2 is half a limiting standard deviation above the mean. Explain why one random Clifford code can be fixed after averaging and why pairing opposite quantiles alone allows every score to be one half.
 
-[Weighted comparison](../science/threshold.md)
+[Change of variables](BRIDGE.md#when-the-number-of-logical-qubits-grows) · [Benchmark and pair bound][crossover]
 
-### M25 · How does a probability estimate cap the size?
+### M25 · What does a whole cube of masks reveal?
 
-Use M07, M10 and M24. A sufficiently large constant shift of the trial threshold below the normal quantile beats both the comparison error and the normal approximation error. Every rank at least as large as the trial rank then fails the score requirement.
+Return to M11–M15. Assign each binary string a survivor mask and its vector Pψ. Compare the string with its complement after j random bit flips. The same vector participates in many comparisons. Explain why the squared norm of the mean vector bounds the square of the average score from above, even for fractional scores.
 
-[Converse and quantile inversion](../science/threshold.md)
+[Simultaneous comparison](../science/window.md) · [Two-bit example](BRIDGE.md#two-bits-and-four-masks)
 
-### M26 · Why is the bound attainable?
+### M26 · How can a signed sum distinguish the mean?
 
-Combine M07–M10 with the Haar random code estimate. The low-side failure bound decays geometrically away from the threshold. After binomial averaging a constant shift in the opposite direction suffices, and an average over codes certifies the existence of a code.
+Use M14 and M25 to separate constant functions from products of bit signs. The complement changes the sign of odd degrees. The random flip has a different eigenvalue at each degree. The filter increases the constant mode while keeping all other modes bounded. Control the sum of absolute coefficients against the walk costs before using any cancellation.
 
-[Achievability](../science/threshold.md) · [Source of the coding bound](../references/RELATED_WORK.md)
+[Filter and coefficient bound](../science/window.md)
 
-### M27 · What must nearly optimal codes do?
+### M27 · Why use several distributions of masks?
 
-Combine M24–M26. At a feasible size within a bounded distance of the Gaussian expression, the step benchmark is already within O(1/√n) of the required score. Strict slack thus forces Y and then X to be O(1/√n) separately.
+Use M06 and M25–M26 to compare a fair choice per site, a mixture of single sites and pairs, and a fixed count with frozen positions. A pair always contributes one survivor. Random permutation makes each conditional layer uniform. Explain why each resulting cap constrains the same scores even though the actual channel has a different count law.
 
-[Weighted stability](../science/threshold.md)
+[Auxiliary cubes](../science/window.md) · [Using the caps][crossover]
 
-### M28 · How sharp is the interpretation?
+### M28 · Why is the benchmark sharp for stabilizer encoders?
 
-Revisit M05, M18 and M27. Weighted stability permits exceptional patterns. The two-carrier code really does beat the exact step benchmark. A bounded remainder leaves open the exact optimum at a particular length and whether the correction converges.
+Combine M08, M12 and M24. High coherent information forces masks to intersect, so a diameter bound limits how many can qualify. Flat spectra on both the joint and survivor supports turn a fractional Bell score into an information constraint. Track the cost of losing one stabilizer generator per extra Pauli rotation and explain why o(k) such rotations still give the same limiting optimum.
 
-[Finite excess](BRIDGE.md#two-carriers-and-one-logical-qubit) · [Interpretation](../science/consequences.md)
+[Intersections and stabilizer spaces](../science/restricted.md)
 
-### M29 · What changes without a shared reference frame?
+### M29 · Can concentration replace flat spectra?
 
-Use M04 and M25–M26. A guarantee for every collective rotation includes the identity, so the ordinary upper bound applies. Matching performance requires a separate invariant construction. Distinguish lengths admitting a singlet from lengths obtained by ignoring extra carriers, and a heralded success guarantee from a Bell score.
+Use M03 and M28. In the spectral comparison, the conditional mean is coherent information. A tail bound controls the average score if the mean conditional variance is o(k²). Explain how a transmitted branch bit can leave fluctuations of order k in the information even for a known mask. Independent erasures alone do not supply the variance hypothesis.
 
-[Reference frames and resources](../science/consequences.md) · [Construction source](../references/RELATED_WORK.md)
+[Testing inequality and examples](../science/restricted.md)
 
-### M30 · What fixes the final precision?
+### M30 · What is known for an arbitrary encoder?
 
-Synthesize M17, M19, M24–M29. Explain how the strict slope, compressed pairing and distant tail give one-count precision in probability, how matching codes give a bounded remainder in log dimension, and what the stronger stability statement adds. At p = 1/2 the slope reaches one. This argument then loses the room required for compression.
+Synthesize M21–M29. At fixed loss the strict slope gives bounded uncertainty in log size and weighted stability. For the growing message near balanced loss, the simultaneous comparison and reflected weights put the unrestricted limiting upper envelope below 0.410914. The benchmark Φ(−1/2) is attainable and sharp under the restrictions above. Whether a general encoder can beat it by a constant remains open.
 
-[Full statement](../science/model.md) · [Proof](../science/threshold.md) · [Scope and consequences](../science/consequences.md)
+[Fixed-loss statement](../science/model.md) · [Universal estimates](../science/window.md) · [Restricted sharpness](../science/restricted.md) · [Weighted conclusion][crossover]
 
+[crossover]: https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/main/science/window.md
 [reductions]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=75
 [channel]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=97
 [measurement]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=109

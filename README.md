@@ -4,6 +4,12 @@ A receiver learns which carriers were lost. The sender has already committed to 
 
 No. For independent erasures at any fixed rate between zero and one half, the difference stays bounded in qubits. This holds at every fixed allowed entanglement infidelity strictly between zero and one.
 
+## When erasures approach one half
+
+The [joint result with Quantum Erasure Crossover](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/main/science/window.md) considers a different limit. Send $`k=\sqrt n`$ logical qubits with $`k`$ even and survival probability $`1/2+1/(4k)`$. One fixed stabilizer encoder per block length achieves limiting Bell success **0.308538** to six decimals. For arbitrary encoders the asymptotic upper bound is **strictly below 0.410914**.
+
+Comparing two receivers at a time permits scores of one half on every mask. [Comparing many masks](science/window.md) on the same encoded state excludes that possibility. Crossover combines those constraints using the actual survivor probabilities. The [restricted converse](science/restricted.md) proves the benchmark optimal for stabilizer encoders, even with $`o(k)`$ additional Pauli rotations and arbitrary decoding. A constant gain for general encoders remains open.
+
 ## The coding limit
 
 Send half of a maximally entangled state of rank $`M`$ through $`n`$ labelled carriers of dimension $`d`$. Each carrier is erased with probability $`p`$. Let $`M^\star`$ be the largest rank with average Bell-test success at least $`1-\varepsilon`$. No feedback, preshared entanglement or auxiliary channel is supplied.

@@ -74,3 +74,32 @@ The [threshold proof](../science/threshold.md) shows why this survives actual bi
 A count near a fixed interior quantile has probability of order 1/√n. A bounded change in the threshold can therefore compensate for an error of that order. Increasing h by one lowers the size by two logical carriers, or twice the base-two logarithm of d in qubits. This gives the upper bound at bounded precision. A separate random coding bound supplies the matching lower bound. For a feasible code that close to optimal, the strict bound on the coefficient of Y forces both Y and X to be small separately.
 
 The [research sources](../references/RELATED_WORK.md) identify the imported estimates. The [consequences](../science/consequences.md) explain how the upper bound applies when a common rotation is unknown and which construction is needed to attain it. The [finite checks](../verification/README.md) test the disjointness and weighting calculations and work through a five-qubit code.
+
+## When the number of logical qubits grows
+
+The fixed-loss calculation needs room between the slope p/(1−p) and one. Now set k = 2r, n = k² and take **survival** 1/2 + 1/(4k). The erasure probability used in the slope above is now 1/2 − 1/(4k). The [growing-message proof](../science/window.md) uses p for survival. The slope tends to one. There is no fixed choice of α that still works for all large k.
+
+Send k logical qubits through the n qubit carriers. Their Bell target has dimension M = 2ᵏ. Write S for the surviving positions, the complement of the earlier erased set T. The threshold of (n−k)/2 losses becomes (n+k)/2 survivors. The [one-code argument in Quantum-Erasure-Crossover](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/main/science/window.md) reaches limiting success at least Φ(−1/2), about 0.308538, where Φ is the standard normal distribution function. Opposite-quantile survivor counts give an upper limit of one half. A better bound comes from keeping the vectors behind the individual probabilities.
+
+## Two bits and four masks
+
+For n = 4 and k = 2, group the qubits into pairs (1, 2) and (3, 4). Let one bit choose a survivor in each pair. The four equally likely masks in this example are an auxiliary distribution. The actual channel can also deliver both members of a pair or neither.
+
+| Bits | Survivors | Common survivors with 00 | Bound on the absolute inner product with the vector for 00 |
+| --- | --- | ---: | ---: |
+| 00 | 1, 3 | 2 | 1 |
+| 01 | 1, 4 | 1 | 1/2 |
+| 10 | 2, 3 | 1 | 1/2 |
+| 11 | 2, 4 | 0 | 1/4 |
+
+Each entry in the last column divides the dimension of the shared qubits by the target dimension four. Start at 00 and complement both bits. Flipping one random bit after that moves from 11 to 01 or 10. The inner product bound doubles. If a bit is flipped twice the two flips cancel, so charging a factor of two for every visit is safe.
+
+The [cube proof](../science/window.md) repeats this comparison from **every** starting string. Watrous’s isometry and measurement rules give a whole family of vectors Pψ, one for each decoder and all with the same ψ. The component of their average along ψ equals the mean Bell score. A weighted sum of the comparisons singles out that average. Some weights are negative, so the proof also bounds the sum of their absolute contributions. This is where the full family gives more information than the separate inequalities on pairs of scores.
+
+The paired example keeps the survivor count fixed. Allowing some bits to switch one site on or off instead gives distributions with different count fluctuations. Permuting the sites makes masks uniform within each count. The [weighted comparison](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/main/science/window.md) uses all these constraints to put the upper limit for the actual channel below **0.410914**.
+
+## Which codes meet the benchmark?
+
+For stabilizer encoders the reduced states on the survivors and on the reference with the survivors have equal nonzero eigenvalues **within each state**. This controls how high the Bell score can be in terms of coherent information, the entropy of the survivors minus their joint entropy with the reference. High values force the corresponding masks to have many common positions. Counting those masks gives a matching upper bound of Φ(−1/2) in the limit, even with o(k) additional Pauli rotations in the stated preparation model.
+
+The [restricted converse](../science/restricted.md) also works when the information fluctuations at a given mask have variance o(k²) on average. The flag record alone gives no such guarantee. A bit sent alongside the data can distinguish a branch carrying the input from one carrying only noise. Even at a fixed mask where the bit arrives, the branches can have very different information. This explains why the unrestricted question remains open.
