@@ -41,10 +41,10 @@ Extend it by identity on $`B`$, and define $`V_S`$ analogously, with identity on
 ```math
 V_T V_S^\dagger
 =\frac{1}{M}\sum_{j=1}^c
-(I_{A'}\otimes W_j^\dagger)(U_j\otimes I_B).
+(I_{A'}\otimes W_j^\dagger)(U_j\otimes I_{B'}).
 ```
 
-Each summand before the factor $`1/M`$ has norm at most one. Multiplication by the two outer contractions proves the bound. In particular, disjoint erased sets of sizes $`t,s`$ give $`c=d^{n-t-s}`$, hence overlap at most $`d^{2h-t-s}`$.
+The product maps $`A\otimes B'`$ to $`A'\otimes B`$. The first isometry acts on $`A`$ and leaves the other decoder's output environment $`B'`$ unchanged. Each summand before the factor $`1/M`$ has norm at most one. Multiplication by the two outer contractions proves the bound. In particular, disjoint erased sets of sizes $`t,s`$ give $`c=d^{n-t-s}`$, hence overlap at most $`d^{2h-t-s}`$.
 
 To check the normalization, let the output consist of two qubits. Each decoder returns a shared qubit and one private qubit. The common Bell projector has norm one. Contracting the private Bell bras gives a factor of one half times an identity between the two private spaces. The overlap is exactly $`2/4`$.
 
