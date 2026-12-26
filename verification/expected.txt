@@ -1,0 +1,12 @@
+layers 7,2,0   r^2=0   slope=2/7
+layers 8,3,2   r^2=1/5   slope=1/2
+layers 9,2,4   r^2=8/35   slope=2/5
+layers 9,4,2   r^2=8/35   slope=4/7
+layers 9,4,4   r^2=16/25   slope=4/5
+p=1/4   width=12   max load < 0.489418   lambda=3/4
+p=6/25   width=128   max load < 0.474231   lambda=14/19
+p=2/5   width=128   max load < 0.800771   lambda=9/10
+p=49/100   width=128   max load < 0.981376   lambda=101/102
+Bell means   1 2/5 37/160 7/64 7/160 1/64
+Bell success at p=1/4   30589/65536   1024 ordered pairs
+All exact checks passed.

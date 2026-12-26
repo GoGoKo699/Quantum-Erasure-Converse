@@ -1,0 +1,21 @@
+# Quantum Erasure Converse
+
+> Fixed independent flagged erasures below one half, arbitrary unassisted quantum codes, fixed Bell infidelity. The normal approximation for log rank has a bounded remainder.
+
+## Main routes
+
+- [Question and result](README.md)
+- [Proof map](science/README.md)
+- [Model](science/model.md) defines M, d, p, ε and the squared-fidelity convention.
+- [Two counts](science/layers.md) proves the disjoint-set coefficient t/(n−s) on one encoded state.
+- [Threshold](science/threshold.md) proves the weighted bound, quantile inversion and stability. It imports Wilde's fixed-count tail and an existing random coding inequality.
+- [Consequences](science/consequences.md) explains the four-qubit example and the bounded cost of losing a common frame. The result does not determine a limiting constant or cover the half-loss boundary.
+
+## Learning and provenance
+
+- [Learning route](learning/README.md)
+- [Worked Bell example](learning/BRIDGE.md)
+- [Milestones](learning/MILESTONES.md) cover background M01–M10 and the argument M11–M30.
+- [Research comparison](references/RELATED_WORK.md)
+- [Bibliography](references/references.bib)
+- [Exact checks](verification/README.md) documents python3 verification/run_all.py and its finite scope.
