@@ -42,3 +42,15 @@ Encode three logical qubits by sending each basis state |abc⟩ to |aaabc⟩. Gi
 The program checks injectivity of this basis map on all 32 physical words for each loss pattern. It sums the matching Bell amplitudes within each environment branch before squaring. An independent prediction multiplies the block fidelities. An intact block contributes 1, a partially lost repetition block contributes 1/2 through dephasing, and a fully lost block contributes 1/4. At p = 1/4 the direct average over patterns and the binomial average over conditional means both give **30589/65536**.
 
 The last check counts row sums of the nonnegative overlap matrix between two Bell contractions, scaled by the logical dimension 8. Reversing the pair checks the column sums. Both are bounded by the dimension of the common survivors, which also bounds the spectral norm of the scaled matrix. The 1,024 ordered pairs include intersecting losses. The general argument for arbitrary decoders belongs to the [layer proof](../science/layers.md).
+
+## Tests near half survival
+
+Run [the cube and stabilizer checks](window.py) with Python 3.10 or newer and the standard library.
+
+```sh
+python3 verification/window.py
+```
+
+The script enumerates all starting masks and walks of length up to five on seven bits. The intersection after reversing the bits depends on odd visit counts. In a second enumeration with two singletons and one pair, a single extra flip costs **5/3** on average. Charging 3/2 for the paired position would give a false bound. The first two tests use exact integer and rational comparisons.
+
+The program then checks the action of both cube operators on all Walsh characters in dimensions 3, 4, 6 and 8. It distinguishes the constant mode from the bounded interval for other degrees. Finally it checks the entropy sign and intersection inequality on all pairs of masks of the four-carrier code. These finite examples accompany the [analytic comparison](../science/window.md) and [restricted converse](../science/restricted.md). The [separate interval certificate](https://github.com/GoGoKo699/Quantum-Erasure-Crossover/blob/main/verification/window.py) evaluates the resulting Gaussian upper bound.
