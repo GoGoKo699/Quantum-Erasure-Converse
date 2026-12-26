@@ -71,8 +71,7 @@ For any $`r_0\gt D`$ and $`0\lt\varepsilon\lt1`$ put
 \begin{aligned}
 c&=4\ln(2)/\pi,\qquad a=1-2/m,\\
 t&=c(1-\varepsilon)b,\\
-K&=\cosh\left(t\arctan\sqrt{
-\frac{r_0(1-a)}{r_0^2-a}}\right).
+K&=\cosh\left(t\arctan\left[\left(\frac{r_0(1-a)}{r_0^2-a}\right)^{1/2}\right]\right).
 \end{aligned}
 ```
 
@@ -120,13 +119,13 @@ Here $`\langle\psi,\mathbb E v\rangle=q`$ and $`\mathbb E\|v\|^2\le q`$. This pr
 **Limit.** Suppose $`m,b\to\infty`$ with $`b/\sqrt m\to\beta\gt0`$ and fixed $`D`$. At fixed $`r_0,\varepsilon`$ the right side tends to zero and the argument of $`\cosh`$ tends to
 
 ```math
-c(1-\varepsilon)\beta\sqrt{\frac{2r_0}{r_0^2-1}} .
+c(1-\varepsilon)\beta\left(\frac{2r_0}{r_0^2-1}\right)^{1/2} .
 ```
 
 Apply the quadratic bound, then send $`\varepsilon\downarrow0`$ and $`r_0\downarrow D`$. With $`G(y)=1/(1+\cosh y)`$ this gives
 
 ```math
-\limsup q\le G\left(c\beta\sqrt{\frac{2D}{D^2-1}}\right).
+\limsup q\le G\left(c\beta\left(\frac{2D}{D^2-1}\right)^{1/2}\right).
 ```
 
 The order of limits keeps the geometric series convergent. The estimates are uniform in every cube map with the same parameters, so the positive root of the finite quadratic also bounds averages over such maps.
@@ -155,7 +154,7 @@ D=\frac{(3/2)vn+2(1-v)n/2}{m}
 The vector overlap bound now proves the hypothesis with $`b=k`$. Since $`k/\sqrt m=\sqrt{2/(1+v)}`$, the limiting upper bound on this auxiliary mean is
 
 ```math
-U_v=G\left(c\sqrt{\frac{4D}{(1+v)(D^2-1)}}\right).
+U_v=G\left(c\left(\frac{4D}{(1+v)(D^2-1)}\right)^{1/2}\right).
 ```
 
 The fair cube gives $`U_1\approx0.32366271`$. The mixed cube gives $`U_{1/2}\approx0.31824804`$. Neither number directly bounds the average at the physical survival probability.
